@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Accueil TV</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #111;
+        color: white;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    h1 {
+        text-align: center;
+        margin: 20px;
+        font-size: 40px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        padding: 40px;
+    }
+
+    .tile {
+        background: #222;
+        border-radius: 20px;
+        height: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        text-decoration: none;
+        color: white;
+        transition: 0.2s;
+        border: 3px solid transparent;
+    }
+
+    .tile:hover {
+        background: #333;
+    }
+
+    .selected {
+        border: 3px solid #00aaff;
+        transform: scale(1.05);
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Accueil</h1>
+
+<div class="grid" id="grid">
+    <a href="https://youtube.com" class="tile">YouTube</a>
+    <a href="https://netflix.com" class="tile">Netflix</a>
+    <a href="https://ici.tou.tv" class="tile">Tou.tv</a>
+    <a href="https://google.com" class="tile">Google</a>
+    <a href="https://lapresse.ca" class="tile">Nouvelles</a>
+    <a href="https://meteomedia.com" class="tile">Météo</a>
+</div>
+
+<script>
+const tiles = document.querySelectorAll('.tile');
+let index = 0;
+
+function updateSelection() {
+    tiles.forEach(t => t.classList.remove('selected'));
+    tiles[index].classList.add('selected');
+}
+
+updateSelection();
+
+document.addEventListener('keydown', (e) => {
+    const cols = 3;
+
+    switch(e.key) {
+        case "ArrowRight":
+            if (index < tiles.length - 1) index++;
+            break;
+
+        case "ArrowLeft":
+            if (index > 0) index--;
+            break;
+
+        case "ArrowDown":
+            if (index + cols < tiles.length) index += cols;
+            break;
+
+        case "ArrowUp":
+            if (index - cols >= 0) index -= cols;
+            break;
+
+        case "Enter":
+            tiles[index].click();
+            break;
+    }
+
+    updateSelection();
+});
+</script>
+
+</body>
+</html>
